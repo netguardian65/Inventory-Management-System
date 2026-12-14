@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management System - Project Report</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+      .report-card { box-shadow: none !important; border: 0 !important; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased">
+  <header class="bg-slate-950 text-white">
+    <div class="mx-auto max-w-6xl px-6 py-12">
+      <p class="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-300">Project Report</p>
+      <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">Inventory Management System</h1>
+      <p class="mt-4 max-w-3xl text-lg leading-8 text-slate-300">
+        A web-based application concept for organising products, monitoring stock levels and presenting inventory information in one place.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3 text-sm">
+        <span class="rounded-full bg-white/10 px-4 py-2">HTML</span>
+        <span class="rounded-full bg-white/10 px-4 py-2">Tailwind CSS</span>
+        <span class="rounded-full bg-white/10 px-4 py-2">JavaScript</span>
+        <span class="rounded-full bg-white/10 px-4 py-2">Browser LocalStorage</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="mx-auto grid max-w-6xl gap-8 px-6 py-8 lg:grid-cols-[240px_1fr]">
+    <aside class="no-print h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-6">
+      <h2 class="font-bold text-slate-900">Report contents</h2>
+      <nav class="mt-4 space-y-2 text-sm">
+        <a class="block rounded-lg px-3 py-2 hover:bg-slate-100" href="#abstract">1. Abstract</a>
+        <a class="block rounded-lg px-3 py-2 hover:bg-slate-100" href="#introduction">2. Introduction</a>
+        <a class="block rounded-lg px-3 py-2 hover:bg-slate-100" href="#problem">3. Problem Statement</a>
+        <a class="block rounded-lg px-3 py-2 hover:bg-slate-100" href="#objectives">4. Objectives</a>
+        <a class="block rounded-lg px-3 py-2 hover:bg-slate-100" href="#scope">5. Scope</a>
+        <a class="block rounded-lg px-3 py-2 hover:bg-slate-100" href="#technology">6. Technologies</a>
+        <a class="block rounded-lg px-3 py-2 hover:bg-slate-100" href="#modules">7. System Modules</a>
+        <a class="block rounded-lg px-3 py-2 hover:bg-slate-100" href="#workflow">8. Workflow</a>
+        <a class="block rounded-lg px-3 py-2 hover:bg-slate-100" href="#implementation">9. Implementation</a>
+        <a class="block rounded-lg px-3 py-2 hover:bg-slate-100" href="#testing">10. Testing</a>
+        <a class="block rounded-lg px-3 py-2 hover:bg-slate-100" href="#limitations">11. Limitations</a>
+        <a class="block rounded-lg px-3 py-2 hover:bg-slate-100" href="#future">12. Future Enhancements</a>
+        <a class="block rounded-lg px-3 py-2 hover:bg-slate-100" href="#conclusion">13. Conclusion</a>
+      </nav>
+      <button onclick="window.print()" class="mt-5 w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-700">Print / Save as PDF</button>
+    </aside>
+
+    <main class="space-y-6">
+      <section id="abstract" class="report-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-700">01</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900">Abstract</h2>
+        <p class="mt-4 leading-8 text-slate-600">
+          The Inventory Management System is a web-based project designed to help users organise product information and monitor stock in a simple, structured interface. It brings common inventory activities together, including viewing products, adding new items, recording stock movements and reviewing summary information. The interface is built with HTML and styled using Tailwind CSS. JavaScript supports interactive behaviour, while browser LocalStorage can be used to retain demonstration data on the same device and browser. The project demonstrates how a responsive front-end application can make basic inventory tasks easier to follow and manage.
+        </p>
+      </section>
+
+      <section id="introduction" class="report-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-700">02</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900">Introduction</h2>
+        <p class="mt-4 leading-8 text-slate-600">
+          Inventory management involves keeping records of the products an organisation holds, tracking quantities and understanding when stock needs attention. When information is recorded manually or spread across different documents, it can become difficult to find accurate and up-to-date details. This project presents a straightforward web interface that groups essential inventory functions into clearly labelled sections.
+        </p>
+        <p class="mt-3 leading-8 text-slate-600">
+          The application is intended as an educational front-end project. It provides a practical example of page layout, responsive design, form handling, data display and basic browser-side storage.
+        </p>
+      </section>
+
+      <section id="problem" class="report-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-700">03</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900">Problem Statement</h2>
+        <p class="mt-4 leading-8 text-slate-600">
+          Small inventory records can be challenging to maintain when product details and stock updates are handled manually. Users may find it time-consuming to locate a product, check its quantity or review recent stock changes. A centralised interface can make these activities more organised by displaying product information and common actions in one application.
+        </p>
+      </section>
+
+      <section id="objectives" class="report-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-700">04</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900">Project Objectives</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-6 leading-7 text-slate-600">
+          <li>Provide a dashboard that summarises key inventory information.</li>
+          <li>Display product details in an organised and searchable list.</li>
+          <li>Allow users to enter new product information through a form.</li>
+          <li>Support basic stock-in and stock-out updates.</li>
+          <li>Present inventory summaries in a reports section.</li>
+          <li>Create a responsive and easy-to-navigate interface using Tailwind CSS.</li>
+          <li>Demonstrate JavaScript interactions and browser-side data storage.</li>
+        </ul>
+      </section>
+
+      <section id="scope" class="report-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-700">05</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900">Project Scope</h2>
+        <p class="mt-4 leading-8 text-slate-600">
+          The project covers the front-end presentation of five main areas: Dashboard, Products, Add Product, Stock Management and Reports. It is suitable for demonstrating the basic flow of an inventory application. The current version is a browser-based prototype and does not include a server, user authentication, multi-user access or a central database.
+        </p>
+      </section>
+
+      <section id="technology" class="report-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-700">06</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900">Technologies Used</h2>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl bg-slate-50 p-5"><h3 class="font-semibold text-slate-900">HTML</h3><p class="mt-2 text-sm leading-6 text-slate-600">Defines the structure and content of the application, including navigation, forms, tables and report sections.</p></div>
+          <div class="rounded-xl bg-slate-50 p-5"><h3 class="font-semibold text-slate-900">Tailwind CSS</h3><p class="mt-2 text-sm leading-6 text-slate-600">Provides utility classes for layout, spacing, colours, typography, responsive behaviour and interface styling.</p></div>
+          <div class="rounded-xl bg-slate-50 p-5"><h3 class="font-semibold text-slate-900">JavaScript</h3><p class="mt-2 text-sm leading-6 text-slate-600">Handles interactive features such as navigation, form actions, searching, filtering and stock updates.</p></div>
+          <div class="rounded-xl bg-slate-50 p-5"><h3 class="font-semibold text-slate-900">LocalStorage</h3><p class="mt-2 text-sm leading-6 text-slate-600">Can retain project data in the current browser on the same device. It is not a shared or server-side database.</p></div>
+        </div>
+      </section>
+
+      <section id="modules" class="report-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-700">07</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900">System Modules</h2>
+        <div class="mt-5 space-y-4">
+          <div class="border-l-4 border-cyan-500 pl-4"><h3 class="font-semibold text-slate-900">1. Dashboard</h3><p class="mt-1 leading-7 text-slate-600">Displays a quick overview of inventory information, such as the number of products and stock-related summaries.</p></div>
+          <div class="border-l-4 border-cyan-500 pl-4"><h3 class="font-semibold text-slate-900">2. Products</h3><p class="mt-1 leading-7 text-slate-600">Shows the available product records in a structured list or table. Users can review product details and use available search or filter controls.</p></div>
+          <div class="border-l-4 border-cyan-500 pl-4"><h3 class="font-semibold text-slate-900">3. Add Product</h3><p class="mt-1 leading-7 text-slate-600">Provides a form for entering product information, such as product name, category, quantity and price, depending on the fields included in the implementation.</p></div>
+          <div class="border-l-4 border-cyan-500 pl-4"><h3 class="font-semibold text-slate-900">4. Stock Management</h3><p class="mt-1 leading-7 text-slate-600">Supports recording stock coming into or going out of inventory and updating the displayed quantity.</p></div>
+          <div class="border-l-4 border-cyan-500 pl-4"><h3 class="font-semibold text-slate-900">5. Reports</h3><p class="mt-1 leading-7 text-slate-600">Presents a summary of inventory information to help users review product and stock details. The page can also be printed or saved as a PDF using the browser's print function.</p></div>
+        </div>
+      </section>
+
+      <section id="workflow" class="report-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-700">08</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900">System Workflow</h2>
+        <ol class="mt-5 space-y-3">
+          <li class="flex gap-4"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white">1</span><p class="pt-1 leading-7 text-slate-600">The user opens the application and views the Dashboard.</p></li>
+          <li class="flex gap-4"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white">2</span><p class="pt-1 leading-7 text-slate-600">The user opens Products to review the existing product list.</p></li>
+          <li class="flex gap-4"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white">3</span><p class="pt-1 leading-7 text-slate-600">The user enters a new item through the Add Product form when required.</p></li>
+          <li class="flex gap-4"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white">4</span><p class="pt-1 leading-7 text-slate-600">The user records stock-in or stock-out activity in Stock Management.</p></li>
+          <li class="flex gap-4"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-900 text-sm font-bold text-white">5</span><p class="pt-1 leading-7 text-slate-600">The user checks the Reports section to review the available inventory summary.</p></li>
+        </ol>
+      </section>
+
+      <section id="implementation" class="report-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-700">09</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900">Implementation Details</h2>
+        <p class="mt-4 leading-8 text-slate-600">
+          The application is organised as a single HTML file. HTML elements provide the page structure, Tailwind CSS utility classes style the interface, and JavaScript controls the interactive behaviour. Navigation allows the user to move between the five content areas without maintaining separate page files. Form inputs are used to capture product details, while JavaScript updates the information displayed on screen.
+        </p>
+        <p class="mt-3 leading-8 text-slate-600">
+          Where LocalStorage is used, the browser stores the demonstration records locally. This means the data is associated with that browser and device; it is not automatically synchronised with other users or computers.
+        </p>
+      </section>
+
+      <section id="testing" class="report-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-700">10</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900">Testing</h2>
+        <p class="mt-4 leading-8 text-slate-600">The following checks can be used to verify the main front-end functions:</p>
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full min-w-[520px] border-collapse text-left text-sm">
+            <thead><tr class="bg-slate-100 text-slate-700"><th class="p-3 font-semibold">Test</th><th class="p-3 font-semibold">Expected result</th></tr></thead>
+            <tbody class="divide-y divide-slate-200 text-slate-600">
+              <tr><td class="p-3">Open each navigation section</td><td class="p-3">The selected section is displayed.</td></tr>
+              <tr><td class="p-3">Submit valid product details</td><td class="p-3">The product is added to the displayed list.</td></tr>
+              <tr><td class="p-3">Search for a product</td><td class="p-3">Matching product records are shown.</td></tr>
+              <tr><td class="p-3">Record stock-in or stock-out</td><td class="p-3">The displayed quantity is updated correctly.</td></tr>
+              <tr><td class="p-3">Refresh the browser</td><td class="p-3">Locally saved data remains if LocalStorage is implemented.</td></tr>
+              <tr><td class="p-3">Print the report</td><td class="p-3">The browser print dialog opens.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-sm text-slate-500">These are suggested test cases. Record actual pass/fail results after testing your own application.</p>
+      </section>
+
+      <section id="limitations" class="report-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-700">11</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900">Limitations</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-6 leading-7 text-slate-600">
+          <li>The current project is a front-end demonstration and does not use a central server database.</li>
+          <li>LocalStorage data is limited to the browser and device where it was created.</li>
+          <li>There is no multi-user access control or authentication in the basic version.</li>
+          <li>Tailwind CSS is loaded from a CDN, so an internet connection is required for its styles to load in the default setup.</li>
+          <li>The application is not a replacement for a fully tested business inventory platform.</li>
+        </ul>
+      </section>
+
+      <section id="future" class="report-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-700">12</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900">Future Enhancements</h2>
+        <ul class="mt-4 list-disc space-y-2 pl-6 leading-7 text-slate-600">
+          <li>Connect the application to a backend and a database such as MySQL or PostgreSQL.</li>
+          <li>Add secure login and role-based permissions for different users.</li>
+          <li>Introduce barcode scanning for faster product identification.</li>
+          <li>Add low-stock notifications and reorder reminders.</li>
+          <li>Provide downloadable reports in CSV or PDF formats.</li>
+          <li>Improve audit history so users can review who changed stock and when.</li>
+        </ul>
+      </section>
+
+      <section id="conclusion" class="report-card rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
+        <p class="text-xs font-bold uppercase tracking-widest text-cyan-700">13</p>
+        <h2 class="mt-2 text-2xl font-bold text-slate-900">Conclusion</h2>
+        <p class="mt-4 leading-8 text-slate-600">
+          The Inventory Management System demonstrates how HTML, Tailwind CSS and JavaScript can be combined to create a responsive and interactive inventory interface. Its five sections provide a clear structure for viewing products, adding items, managing stock and reviewing summaries. The project is a useful foundation for learning front-end development and can be extended with a backend, database and additional business features to support a more complete inventory solution.
+        </p>
+      </section>
+
+      <footer class="pb-8 pt-2 text-center text-sm text-slate-500">
+        Inventory Management System · Project Report · Built with HTML, Tailwind CSS and JavaScript
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
